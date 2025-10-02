@@ -1,0 +1,1347 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Usulan Pupuk Bersubsidi</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f0f8f0;
+            margin: 0;
+            padding: 20px;
+            color: #333;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        h1 {
+            color: #2c5f2d;
+            text-align: center;
+            margin-bottom: 10px;
+            border-bottom: 2px solid #4CAF50;
+            padding-bottom: 10px;
+        }
+        
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+        }
+        
+        .user-type-selector {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 30px;
+            gap: 20px;
+        }
+        
+        .user-btn {
+            padding: 15px 30px;
+            background-color: #e8f5e9;
+            border: 2px solid #4CAF50;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+        
+        .user-btn.active {
+            background-color: #4CAF50;
+            color: white;
+        }
+        
+        .user-btn:hover {
+            background-color: #3d8b40;
+            color: white;
+        }
+        
+        .login-section {
+            background-color: #f8fff8;
+            padding: 30px;
+            border-radius: 10px;
+            border: 1px solid #4CAF50;
+            margin-bottom: 30px;
+            display: none;
+        }
+        
+        .login-section.active {
+            display: block;
+        }
+        
+        .tabs {
+            display: flex;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .tab {
+            padding: 12px 20px;
+            cursor: pointer;
+            background-color: #f5f5f5;
+            border: 1px solid #ddd;
+            border-bottom: none;
+            border-radius: 5px 5px 0 0;
+            margin-right: 5px;
+        }
+        
+        .tab.active {
+            background-color: #4CAF50;
+            color: white;
+            border-color: #4CAF50;
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #2c5f2d;
+        }
+        
+        select, input, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+            transition: border 0.3s;
+        }
+        
+        select:focus, input:focus, textarea:focus {
+            border-color: #4CAF50;
+            outline: none;
+            box-shadow: 0 0 5px rgba(76, 175, 80, 0.3);
+        }
+        
+        .data-display {
+            background-color: #f8fff8;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 10px;
+            border-left: 4px solid #4CAF50;
+        }
+        
+        .data-row {
+            display: flex;
+            margin-bottom: 10px;
+        }
+        
+        .data-label {
+            font-weight: 600;
+            width: 150px;
+            color: #2c5f2d;
+        }
+        
+        .data-value {
+            flex: 1;
+            color: #34495e;
+        }
+        
+        .mt-section {
+            background-color: #f9f9f9;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border: 1px solid #e0e0e0;
+        }
+        
+        .mt-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #2c5f2d;
+            margin-bottom: 15px;
+            padding-bottom: 8px;
+            border-bottom: 1px dashed #4CAF50;
+        }
+        
+        .pupuk-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+        
+        .pupuk-item {
+            background-color: white;
+            padding: 15px;
+            border-radius: 5px;
+            border: 1px solid #e0e0e0;
+        }
+        
+        .pupuk-label {
+            font-weight: 600;
+            color: #2c5f2d;
+            margin-bottom: 5px;
+        }
+        
+        .btn-submit {
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            padding: 15px 20px;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            width: 100%;
+            transition: background-color 0.3s;
+            font-weight: 600;
+            margin-top: 20px;
+        }
+        
+        .btn-submit:hover {
+            background-color: #3d8b40;
+        }
+        
+        .info-box {
+            background-color: #e8f5e9;
+            border: 1px solid #4CAF50;
+            border-radius: 5px;
+            padding: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .info-title {
+            font-weight: 600;
+            color: #2c5f2d;
+            margin-bottom: 10px;
+        }
+        
+        .form-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .logo {
+            font-weight: 700;
+            font-size: 20px;
+            color: #2c5f2d;
+        }
+        
+        .admin-controls {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .admin-btn {
+            padding: 10px 15px;
+            background-color: #2c5f2d;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+        
+        .admin-btn:hover {
+            background-color: #235023;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        th {
+            background-color: #4CAF50;
+            color: white;
+            position: sticky;
+            top: 0;
+        }
+        
+        tr:hover {
+            background-color: #f5f5f5;
+        }
+        
+        .summary-card {
+            background-color: white;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .summary-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #2c5f2d;
+            margin-bottom: 15px;
+        }
+        
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+        
+        .summary-item {
+            background-color: #f8fff8;
+            padding: 15px;
+            border-radius: 5px;
+            border-left: 4px solid #4CAF50;
+        }
+        
+        .summary-value {
+            font-size: 24px;
+            font-weight: 700;
+            color: #2c5f2d;
+        }
+        
+        .summary-label {
+            font-size: 14px;
+            color: #666;
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+        
+        .user-info {
+            background-color: #e8f5e9;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            border-left: 4px solid #4CAF50;
+        }
+        
+        .status-badge {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        
+        .status-pending {
+            background-color: #fff3cd;
+            color: #856404;
+        }
+        
+        .status-approved {
+            background-color: #d1edff;
+            color: #004085;
+        }
+        
+        .status-rejected {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 15px;
+            }
+            
+            .data-row {
+                flex-direction: column;
+            }
+            
+            .data-label {
+                width: 100%;
+                margin-bottom: 5px;
+            }
+            
+            .form-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .logo {
+                margin-bottom: 10px;
+            }
+            
+            .admin-controls {
+                flex-direction: column;
+            }
+            
+            .tabs {
+                flex-wrap: wrap;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .user-type-selector {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="form-header">
+            <div class="logo">SISTEM USULAN PUPUK BERSUBSIDI</div>
+            <div>Tanggal: <span id="currentDate"></span></div>
+        </div>
+        
+        <h1>Form Usulan Pupuk Bersubsidi</h1>
+        <div class="subtitle">Dinas Pertanian Kabupaten</div>
+        
+        <!-- User Type Selector -->
+        <div class="user-type-selector">
+            <div class="user-btn active" data-user-type="petani">Mode Petani</div>
+            <div class="user-btn" data-user-type="admin">Mode Admin</div>
+        </div>
+        
+        <!-- Login Section untuk Admin -->
+        <div class="login-section" id="admin-login">
+            <div class="info-box">
+                <div class="info-title">Login Admin</div>
+                <p>Masukkan kode akses admin untuk mengakses panel administrasi.</p>
+            </div>
+            
+            <div class="form-group">
+                <label for="adminCode">Kode Akses Admin</label>
+                <input type="password" id="adminCode" placeholder="Masukkan kode akses">
+            </div>
+            <button class="btn-submit" id="loginAdmin">Masuk sebagai Admin</button>
+        </div>
+        
+        <!-- Login Section untuk Petani -->
+        <div class="login-section active" id="petani-login">
+            <div class="info-box">
+                <div class="info-title">Identifikasi Petani</div>
+                <p>Pilih nama Anda dari daftar untuk mengisi usulan pupuk.</p>
+            </div>
+            
+            <div class="form-group">
+                <label for="petaniSelect">Nama Petani</label>
+                <select id="petaniSelect" required>
+                    <option value="">-- Pilih Nama Anda --</option>
+                </select>
+            </div>
+            <button class="btn-submit" id="loginPetani">Lanjutkan sebagai Petani</button>
+        </div>
+        
+        <!-- Panel Petani -->
+        <div id="petani-panel" style="display: none;">
+            <div class="user-info">
+                <div class="data-row">
+                    <div class="data-label">Nama:</div>
+                    <div class="data-value" id="currentPetaniName">-</div>
+                </div>
+                <div class="data-row">
+                    <div class="data-label">NIK:</div>
+                    <div class="data-value" id="currentPetaniNIK">-</div>
+                </div>
+                <div class="data-row">
+                    <div class="data-label">Poktan:</div>
+                    <div class="data-value" id="currentPetaniPoktan">-</div>
+                </div>
+                <div class="data-row">
+                    <div class="data-label">Desa:</div>
+                    <div class="data-value" id="currentPetaniDesa">-</div>
+                </div>
+                <button class="admin-btn" id="logoutPetani" style="margin-top: 10px;">Ganti Petani</button>
+            </div>
+            
+            <div class="tabs">
+                <div class="tab active" data-tab="input">Input Usulan</div>
+                <div class="tab" data-tab="history">Riwayat Usulan</div>
+            </div>
+            
+            <!-- Tab Input Usulan Petani -->
+            <div class="tab-content active" id="input-tab">
+                <div class="info-box">
+                    <div class="info-title">Petunjuk Penggunaan</div>
+                    <p>Isi usulan pupuk untuk setiap Musim Tanam (MT). Data akan langsung tersimpan dan terkirim ke admin.</p>
+                </div>
+                
+                <form id="usulanPupukForm">
+                    <!-- MT1 Section -->
+                    <div class="mt-section">
+                        <div class="mt-title">MUSIM TANAM 1 (MT1)</div>
+                        
+                        <div class="form-group">
+                            <label for="mt1_luas">Luas Lahan MT1 (Ha)</label>
+                            <input type="number" id="mt1_luas" step="0.01" min="0" placeholder="Contoh: 2.5">
+                        </div>
+                        
+                        <div class="pupuk-grid">
+                            <div class="pupuk-item">
+                                <div class="pupuk-label">Urea (kg)</div>
+                                <input type="number" id="mt1_urea" min="0" placeholder="Jumlah urea">
+                            </div>
+                            
+                            <div class="pupuk-item">
+                                <div class="pupuk-label">NPK (kg)</div>
+                                <input type="number" id="mt1_npk" min="0" placeholder="Jumlah NPK">
+                            </div>
+                            
+                            <div class="pupuk-item">
+                                <div class="pupuk-label">Organik (kg)</div>
+                                <input type="number" id="mt1_organik" min="0" placeholder="Jumlah organik">
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="mt1_keterangan">Keterangan Tambahan MT1</label>
+                            <textarea id="mt1_keterangan" rows="3" placeholder="Keterangan tambahan untuk MT1"></textarea>
+                        </div>
+                    </div>
+                    
+                    <!-- MT2 Section -->
+                    <div class="mt-section">
+                        <div class="mt-title">MUSIM TANAM 2 (MT2)</div>
+                        
+                        <div class="form-group">
+                            <label for="mt2_luas">Luas Lahan MT2 (Ha)</label>
+                            <input type="number" id="mt2_luas" step="0.01" min="0" placeholder="Contoh: 2.5">
+                        </div>
+                        
+                        <div class="pupuk-grid">
+                            <div class="pupuk-item">
+                                <div class="pupuk-label">Urea (kg)</div>
+                                <input type="number" id="mt2_urea" min="0" placeholder="Jumlah urea">
+                            </div>
+                            
+                            <div class="pupuk-item">
+                                <div class="pupuk-label">NPK (kg)</div>
+                                <input type="number" id="mt2_npk" min="0" placeholder="Jumlah NPK">
+                            </div>
+                            
+                            <div class="pupuk-item">
+                                <div class="pupuk-label">Organik (kg)</div>
+                                <input type="number" id="mt2_organik" min="0" placeholder="Jumlah organik">
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="mt2_keterangan">Keterangan Tambahan MT2</label>
+                            <textarea id="mt2_keterangan" rows="3" placeholder="Keterangan tambahan untuk MT2"></textarea>
+                        </div>
+                    </div>
+                    
+                    <!-- MT3 Section -->
+                    <div class="mt-section">
+                        <div class="mt-title">MUSIM TANAM 3 (MT3)</div>
+                        
+                        <div class="form-group">
+                            <label for="mt3_luas">Luas Lahan MT3 (Ha)</label>
+                            <input type="number" id="mt3_luas" step="0.01" min="0" placeholder="Contoh: 2.5">
+                        </div>
+                        
+                        <div class="pupuk-grid">
+                            <div class="pupuk-item">
+                                <div class="pupuk-label">Urea (kg)</div>
+                                <input type="number" id="mt3_urea" min="0" placeholder="Jumlah urea">
+                            </div>
+                            
+                            <div class="pupuk-item">
+                                <div class="pupuk-label">NPK (kg)</div>
+                                <input type="number" id="mt3_npk" min="0" placeholder="Jumlah NPK">
+                            </div>
+                            
+                            <div class="pupuk-item">
+                                <div class="pupuk-label">Organik (kg)</div>
+                                <input type="number" id="mt3_organik" min="0" placeholder="Jumlah organik">
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="mt3_keterangan">Keterangan Tambahan MT3</label>
+                            <textarea id="mt3_keterangan" rows="3" placeholder="Keterangan tambahan untuk MT3"></textarea>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="btn-submit">Kirim Usulan Pupuk</button>
+                </form>
+            </div>
+            
+            <!-- Tab Riwayat Usulan Petani -->
+            <div class="tab-content" id="history-tab">
+                <div class="info-box">
+                    <div class="info-title">Riwayat Usulan Anda</div>
+                    <p>Berikut adalah riwayat usulan pupuk yang telah Anda kirimkan.</p>
+                </div>
+                
+                <div id="petaniHistory">
+                    <!-- Data akan diisi oleh JavaScript -->
+                </div>
+            </div>
+        </div>
+        
+        <!-- Panel Admin -->
+        <div id="admin-panel" style="display: none;">
+            <div class="user-info">
+                <div class="data-row">
+                    <div class="data-label">Status:</div>
+                    <div class="data-value">Administrator Sistem</div>
+                </div>
+                <button class="admin-btn" id="logoutAdmin" style="margin-top: 10px;">Keluar dari Admin</button>
+            </div>
+            
+            <div class="tabs">
+                <div class="tab active" data-tab="data">Data Usulan</div>
+                <div class="tab" data-tab="summary">Rekapitulasi</div>
+                <div class="tab" data-tab="export">Ekspor Data</div>
+                <div class="tab" data-tab="settings">Pengaturan</div>
+            </div>
+            
+            <!-- Tab Data Usulan Admin -->
+            <div class="tab-content active" id="data-tab">
+                <div class="admin-controls">
+                    <button class="admin-btn" id="refreshData">Refresh Data</button>
+                    <select id="filterPoktan" style="padding: 8px; border-radius: 5px;">
+                        <option value="">Filter by Poktan</option>
+                    </select>
+                    <select id="filterDesa" style="padding: 8px; border-radius: 5px;">
+                        <option value="">Filter by Desa</option>
+                    </select>
+                    <select id="filterStatus" style="padding: 8px; border-radius: 5px;">
+                        <option value="">Semua Status</option>
+                        <option value="pending">Menunggu</option>
+                        <option value="approved">Disetujui</option>
+                        <option value="rejected">Ditolak</option>
+                    </select>
+                </div>
+                
+                <div class="info-box">
+                    <div class="info-title">Data Semua Usulan Petani</div>
+                    <p>Berikut adalah kompilasi semua usulan pupuk bersubsidi dari petani.</p>
+                </div>
+                
+                <div id="dataTableContainer">
+                    <table id="usulanTable">
+                        <thead>
+                            <tr>
+                                <th>No</th>
+                                <th>Nama Petani</th>
+                                <th>NIK</th>
+                                <th>Poktan</th>
+                                <th>Desa</th>
+                                <th>Status</th>
+                                <th>Tanggal</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="usulanTableBody">
+                            <!-- Data akan diisi oleh JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <!-- Tab Rekapitulasi Admin -->
+            <div class="tab-content" id="summary-tab">
+                <div class="info-box">
+                    <div class="info-title">Rekapitulasi Usulan Pupuk</div>
+                    <p>Ringkasan total usulan pupuk bersubsidi berdasarkan jenis dan musim tanam.</p>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="summaryPoktan">Filter Berdasarkan Poktan</label>
+                        <select id="summaryPoktan">
+                            <option value="">Semua Poktan</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="summaryDesa">Filter Berdasarkan Desa</label>
+                        <select id="summaryDesa">
+                            <option value="">Semua Desa</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="summary-grid">
+                    <div class="summary-item">
+                        <div class="summary-value" id="totalPetani">0</div>
+                        <div class="summary-label">Total Petani</div>
+                    </div>
+                    <div class="summary-item">
+                        <div class="summary-value" id="totalUrea">0 kg</div>
+                        <div class="summary-label">Total Urea</div>
+                    </div>
+                    <div class="summary-item">
+                        <div class="summary-value" id="totalNPK">0 kg</div>
+                        <div class="summary-label">Total NPK</div>
+                    </div>
+                    <div class="summary-item">
+                        <div class="summary-value" id="totalOrganik">0 kg</div>
+                        <div class="summary-label">Total Organik</div>
+                    </div>
+                </div>
+                
+                <div class="summary-card">
+                    <div class="summary-title">Rincian per Musim Tanam</div>
+                    <table id="summaryTable">
+                        <thead>
+                            <tr>
+                                <th>Musim Tanam</th>
+                                <th>Urea (kg)</th>
+                                <th>NPK (kg)</th>
+                                <th>Organik (kg)</th>
+                                <th>Total (kg)</th>
+                            </tr>
+                        </thead>
+                        <tbody id="summaryTableBody">
+                            <!-- Data akan diisi oleh JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <!-- Tab Ekspor Data Admin -->
+            <div class="tab-content" id="export-tab">
+                <div class="info-box">
+                    <div class="info-title">Ekspor Data Usulan</div>
+                    <p>Ekspor data usulan pupuk bersubsidi ke format yang dapat dibagikan atau dianalisis lebih lanjut.</p>
+                </div>
+                
+                <div class="admin-controls">
+                    <button class="admin-btn" id="exportExcel">Ekspor ke Excel</button>
+                    <button class="admin-btn" id="exportPDF">Ekspor ke PDF</button>
+                    <button class="admin-btn" id="exportPrint">Cetak Laporan</button>
+                </div>
+            </div>
+            
+            <!-- Tab Pengaturan Admin -->
+            <div class="tab-content" id="settings-tab">
+                <div class="info-box">
+                    <div class="info-title">Pengaturan Sistem</div>
+                    <p>Kelola data master dan pengaturan sistem.</p>
+                </div>
+                
+                <div class="form-group">
+                    <label for="adminPassword">Ubah Password Admin</label>
+                    <input type="password" id="adminPassword" placeholder="Password baru">
+                    <button class="admin-btn" id="changePassword" style="margin-top: 10px;">Ubah Password</button>
+                </div>
+                
+                <div class="form-group">
+                    <label>Data Master Petani</label>
+                    <button class="admin-btn" id="managePetani">Kelola Data Petani</button>
+                </div>
+                
+                <div class="form-group">
+                    <label>Backup Data</label>
+                    <button class="admin-btn" id="backupData">Backup Semua Data</button>
+                    <button class="admin-btn" id="restoreData">Restore Data</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ===============================
+        // KONFIGURASI SISTEM
+        // ===============================
+        
+        // Data master petani dengan informasi Poktan dan Desa
+        const masterDataPetani = [
+            { 
+                id: 1, 
+                nama: "Ahmad Susanto", 
+                nik: "3501234567890001", 
+                poktan: "Tani Makmur",
+                desa: "Sumberagung",
+                luasLahan: "2.5 Ha", 
+                alamat: "Ds. Sumberagung, Kec. Jetis", 
+                komoditas: "Padi",
+                password: "petani123" // Password default untuk petani
+            },
+            { 
+                id: 2, 
+                nama: "Budi Santoso", 
+                nik: "3501234567890002", 
+                poktan: "Tani Sejahtera",
+                desa: "Mojorejo",
+                luasLahan: "1.8 Ha", 
+                alamat: "Ds. Mojorejo, Kec. Bendo", 
+                komoditas: "Jagung",
+                password: "petani123"
+            },
+            { 
+                id: 3, 
+                nama: "Siti Rahayu", 
+                nik: "3501234567890003", 
+                poktan: "Tani Makmur",
+                desa: "Sumberagung",
+                luasLahan: "3.2 Ha", 
+                alamat: "Ds. Sambirejo, Kec. Pitu", 
+                komoditas: "Kedelai",
+                password: "petani123"
+            }
+        ];
+
+        // Konfigurasi Admin
+        const ADMIN_PASSWORD = "admin123"; // Password default admin
+
+        // Data usulan (disimpan di localStorage)
+        let usulanData = JSON.parse(localStorage.getItem('usulanPupukData')) || [];
+        
+        // State aplikasi
+        let currentUser = null;
+        let isAdminMode = false;
+
+        // ===============================
+        // INISIALISASI APLIKASI
+        // ===============================
+        
+        // Inisialisasi dropdown petani
+        const petaniSelect = document.getElementById('petaniSelect');
+        masterDataPetani.forEach(petani => {
+            const option = document.createElement('option');
+            option.value = petani.id;
+            option.textContent = petani.nama;
+            petaniSelect.appendChild(option);
+        });
+
+        // ===============================
+        // EVENT LISTENERS
+        // ===============================
+        
+        // User type selector
+        document.querySelectorAll('.user-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.user-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                
+                const userType = this.getAttribute('data-user-type');
+                document.getElementById('admin-login').classList.remove('active');
+                document.getElementById('petani-login').classList.remove('active');
+                
+                if (userType === 'admin') {
+                    document.getElementById('admin-login').classList.add('active');
+                } else {
+                    document.getElementById('petani-login').classList.add('active');
+                }
+            });
+        });
+
+        // Login Admin
+        document.getElementById('loginAdmin').addEventListener('click', function() {
+            const adminCode = document.getElementById('adminCode').value;
+            if (adminCode === ADMIN_PASSWORD) {
+                isAdminMode = true;
+                document.getElementById('admin-login').style.display = 'none';
+                document.getElementById('admin-panel').style.display = 'block';
+                document.getElementById('petani-panel').style.display = 'none';
+                refreshAdminData();
+                populateFilterOptions();
+            } else {
+                alert('Kode akses admin salah!');
+            }
+        });
+
+        // Login Petani
+        document.getElementById('loginPetani').addEventListener('click', function() {
+            const selectedId = parseInt(petaniSelect.value);
+            if (selectedId) {
+                const petani = masterDataPetani.find(p => p.id === selectedId);
+                if (petani) {
+                    currentUser = petani;
+                    isAdminMode = false;
+                    document.getElementById('petani-login').style.display = 'none';
+                    document.getElementById('petani-panel').style.display = 'block';
+                    document.getElementById('admin-panel').style.display = 'none';
+                    
+                    // Tampilkan info petani
+                    document.getElementById('currentPetaniName').textContent = petani.nama;
+                    document.getElementById('currentPetaniNIK').textContent = petani.nik;
+                    document.getElementById('currentPetaniPoktan').textContent = petani.poktan;
+                    document.getElementById('currentPetaniDesa').textContent = petani.desa;
+                    
+                    // Set nilai default untuk luas lahan
+                    const luasLahanValue = parseFloat(petani.luasLahan);
+                    if (!isNaN(luasLahanValue)) {
+                        document.getElementById('mt1_luas').value = luasLahanValue;
+                        document.getElementById('mt2_luas').value = luasLahanValue;
+                        document.getElementById('mt3_luas').value = luasLahanValue;
+                    }
+                    
+                    // Load riwayat usulan petani
+                    loadPetaniHistory();
+                }
+            } else {
+                alert('Silakan pilih nama petani terlebih dahulu!');
+            }
+        });
+
+        // Logout
+        document.getElementById('logoutPetani').addEventListener('click', function() {
+            currentUser = null;
+            document.getElementById('petani-panel').style.display = 'none';
+            document.getElementById('petani-login').style.display = 'block';
+            document.getElementById('usulanPupukForm').reset();
+        });
+
+        document.getElementById('logoutAdmin').addEventListener('click', function() {
+            isAdminMode = false;
+            document.getElementById('admin-panel').style.display = 'none';
+            document.getElementById('admin-login').style.display = 'block';
+            document.getElementById('adminCode').value = '';
+        });
+
+        // Form submission (Petani)
+        document.getElementById('usulanPupukForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            if (!currentUser) {
+                alert('Silakan login sebagai petani terlebih dahulu!');
+                return;
+            }
+            
+            // Kumpulkan data usulan
+            const usulan = {
+                id: Date.now(), // ID unik berdasarkan timestamp
+                petani: currentUser,
+                tanggal: new Date().toISOString(),
+                status: 'pending', // Status awal: menunggu persetujuan
+                mt1: {
+                    luas: document.getElementById('mt1_luas').value,
+                    urea: document.getElementById('mt1_urea').value,
+                    npk: document.getElementById('mt1_npk').value,
+                    organik: document.getElementById('mt1_organik').value,
+                    keterangan: document.getElementById('mt1_keterangan').value
+                },
+                mt2: {
+                    luas: document.getElementById('mt2_luas').value,
+                    urea: document.getElementById('mt2_urea').value,
+                    npk: document.getElementById('mt2_npk').value,
+                    organik: document.getElementById('mt2_organik').value,
+                    keterangan: document.getElementById('mt2_keterangan').value
+                },
+                mt3: {
+                    luas: document.getElementById('mt3_luas').value,
+                    urea: document.getElementById('mt3_urea').value,
+                    npk: document.getElementById('mt3_npk').value,
+                    organik: document.getElementById('mt3_organik').value,
+                    keterangan: document.getElementById('mt3_keterangan').value
+                }
+            };
+            
+            // Simpan ke localStorage
+            usulanData.push(usulan);
+            localStorage.setItem('usulanPupukData', JSON.stringify(usulanData));
+            
+            alert(`Usulan pupuk berhasil dikirim! Status: Menunggu persetujuan admin.`);
+            
+            // Reset form
+            this.reset();
+            
+            // Set nilai default luas lahan
+            const luasLahanValue = parseFloat(currentUser.luasLahan);
+            if (!isNaN(luasLahanValue)) {
+                document.getElementById('mt1_luas').value = luasLahanValue;
+                document.getElementById('mt2_luas').value = luasLahanValue;
+                document.getElementById('mt3_luas').value = luasLahanValue;
+            }
+            
+            // Refresh riwayat
+            loadPetaniHistory();
+        });
+
+        // ===============================
+        // FUNGSI UTILITAS
+        // ===============================
+        
+        // Format tanggal
+        function formatDate(dateString) {
+            const date = new Date(dateString);
+            return date.toLocaleDateString('id-ID');
+        }
+
+        // Status badge
+        function getStatusBadge(status) {
+            const statusText = {
+                'pending': 'Menunggu',
+                'approved': 'Disetujui',
+                'rejected': 'Ditolak'
+            };
+            
+            const statusClass = {
+                'pending': 'status-pending',
+                'approved': 'status-approved',
+                'rejected': 'status-rejected'
+            };
+            
+            return `<span class="status-badge ${statusClass[status]}">${statusText[status]}</span>`;
+        }
+
+        // ===============================
+        // FUNGSI PETANI
+        // ===============================
+        
+        // Load riwayat usulan petani
+        function loadPetaniHistory() {
+            const historyContainer = document.getElementById('petaniHistory');
+            const userUsulan = usulanData.filter(usulan => usulan.petani.id === currentUser.id);
+            
+            if (userUsulan.length === 0) {
+                historyContainer.innerHTML = '<div class="info-box">Belum ada usulan yang dikirim.</div>';
+                return;
+            }
+            
+            let html = '';
+            userUsulan.forEach(usulan => {
+                html += `
+                    <div class="summary-card">
+                        <div class="summary-title">
+                            Usulan Tanggal: ${formatDate(usulan.tanggal)}
+                            ${getStatusBadge(usulan.status)}
+                        </div>
+                        <div class="data-row">
+                            <div class="data-label">MT1:</div>
+                            <div class="data-value">
+                                Urea: ${usulan.mt1.urea || 0} kg, 
+                                NPK: ${usulan.mt1.npk || 0} kg, 
+                                Organik: ${usulan.mt1.organik || 0} kg
+                            </div>
+                        </div>
+                        <div class="data-row">
+                            <div class="data-label">MT2:</div>
+                            <div class="data-value">
+                                Urea: ${usulan.mt2.urea || 0} kg, 
+                                NPK: ${usulan.mt2.npk || 0} kg, 
+                                Organik: ${usulan.mt2.organik || 0} kg
+                            </div>
+                        </div>
+                        <div class="data-row">
+                            <div class="data-label">MT3:</div>
+                            <div class="data-value">
+                                Urea: ${usulan.mt3.urea || 0} kg, 
+                                NPK: ${usulan.mt3.npk || 0} kg, 
+                                Organik: ${usulan.mt3.organik || 0} kg
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            historyContainer.innerHTML = html;
+        }
+
+        // ===============================
+        // FUNGSI ADMIN
+        // ===============================
+        
+        // Refresh data admin
+        function refreshAdminData() {
+            refreshUsulanTable();
+            updateSummary();
+        }
+
+        // Refresh tabel usulan
+        function refreshUsulanTable() {
+            const tableBody = document.getElementById('usulanTableBody');
+            tableBody.innerHTML = '';
+            
+            if (usulanData.length === 0) {
+                tableBody.innerHTML = '<tr><td colspan="8" style="text-align: center;">Tidak ada data usulan</td></tr>';
+                return;
+            }
+            
+            // Ambil nilai filter
+            const filterPoktan = document.getElementById('filterPoktan').value;
+            const filterDesa = document.getElementById('filterDesa').value;
+            const filterStatus = document.getElementById('filterStatus').value;
+            
+            // Filter data
+            const filteredData = usulanData.filter(usulan => {
+                const matchesPoktan = !filterPoktan || usulan.petani.poktan === filterPoktan;
+                const matchesDesa = !filterDesa || usulan.petani.desa === filterDesa;
+                const matchesStatus = !filterStatus || usulan.status === filterStatus;
+                return matchesPoktan && matchesDesa && matchesStatus;
+            });
+            
+            filteredData.forEach((usulan, index) => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${index + 1}</td>
+                    <td>${usulan.petani.nama}</td>
+                    <td>${usulan.petani.nik}</td>
+                    <td>${usulan.petani.poktan}</td>
+                    <td>${usulan.petani.desa}</td>
+                    <td>${getStatusBadge(usulan.status)}</td>
+                    <td>${formatDate(usulan.tanggal)}</td>
+                    <td>
+                        <button class="admin-btn" onclick="viewUsulanDetail(${usulan.id})">Detail</button>
+                        <button class="admin-btn" onclick="approveUsulan(${usulan.id})" ${usulan.status !== 'pending' ? 'disabled' : ''}>Setujui</button>
+                        <button class="admin-btn" onclick="rejectUsulan(${usulan.id})" ${usulan.status !== 'pending' ? 'disabled' : ''}>Tolak</button>
+                    </td>
+                `;
+                tableBody.appendChild(row);
+            });
+        }
+
+        // View detail usulan
+        function viewUsulanDetail(id) {
+            const usulan = usulanData.find(u => u.id === id);
+            if (usulan) {
+                let detail = `DETAIL USULAN PUPUK\n\n`;
+                detail += `Petani: ${usulan.petani.nama}\n`;
+                detail += `NIK: ${usulan.petani.nik}\n`;
+                detail += `Poktan: ${usulan.petani.poktan}\n`;
+                detail += `Desa: ${usulan.petani.desa}\n`;
+                detail += `Status: ${usulan.status}\n`;
+                detail += `Tanggal: ${formatDate(usulan.tanggal)}\n\n`;
+                
+                detail += `MT1:\n`;
+                detail += `  - Luas: ${usulan.mt1.luas || 0} Ha\n`;
+                detail += `  - Urea: ${usulan.mt1.urea || 0} kg\n`;
+                detail += `  - NPK: ${usulan.mt1.npk || 0} kg\n`;
+                detail += `  - Organik: ${usulan.mt1.organik || 0} kg\n`;
+                detail += `  - Keterangan: ${usulan.mt1.keterangan || '-'}\n\n`;
+                
+                detail += `MT2:\n`;
+                detail += `  - Luas: ${usulan.mt2.luas || 0} Ha\n`;
+                detail += `  - Urea: ${usulan.mt2.urea || 0} kg\n`;
+                detail += `  - NPK: ${usulan.mt2.npk || 0} kg\n`;
+                detail += `  - Organik: ${usulan.mt2.organik || 0} kg\n`;
+                detail += `  - Keterangan: ${usulan.mt2.keterangan || '-'}\n\n`;
+                
+                detail += `MT3:\n`;
+                detail += `  - Luas: ${usulan.mt3.luas || 0} Ha\n`;
+                detail += `  - Urea: ${usulan.mt3.urea || 0} kg\n`;
+                detail += `  - NPK: ${usulan.mt3.npk || 0} kg\n`;
+                detail += `  - Organik: ${usulan.mt3.organik || 0} kg\n`;
+                detail += `  - Keterangan: ${usulan.mt3.keterangan || '-'}\n`;
+                
+                alert(detail);
+            }
+        }
+
+        // Approve usulan
+        function approveUsulan(id) {
+            if (confirm('Setujui usulan ini?')) {
+                const usulan = usulanData.find(u => u.id === id);
+                if (usulan) {
+                    usulan.status = 'approved';
+                    localStorage.setItem('usulanPupukData', JSON.stringify(usulanData));
+                    refreshUsulanTable();
+                    alert('Usulan telah disetujui!');
+                }
+            }
+        }
+
+        // Reject usulan
+        function rejectUsulan(id) {
+            if (confirm('Tolak usulan ini?')) {
+                const usulan = usulanData.find(u => u.id === id);
+                if (usulan) {
+                    usulan.status = 'rejected';
+                    localStorage.setItem('usulanPupukData', JSON.stringify(usulanData));
+                    refreshUsulanTable();
+                    alert('Usulan telah ditolak!');
+                }
+            }
+        }
+
+        // Populate filter options
+        function populateFilterOptions() {
+            const poktanList = [...new Set(masterDataPetani.map(p => p.poktan))];
+            const desaList = [...new Set(masterDataPetani.map(p => p.desa))];
+            
+            // Filter di tab Data
+            const filterPoktan = document.getElementById('filterPoktan');
+            const filterDesa = document.getElementById('filterDesa');
+            
+            filterPoktan.innerHTML = '<option value="">Filter by Poktan</option>';
+            filterDesa.innerHTML = '<option value="">Filter by Desa</option>';
+            
+            poktanList.forEach(poktan => {
+                const option = document.createElement('option');
+                option.value = poktan;
+                option.textContent = poktan;
+                filterPoktan.appendChild(option);
+            });
+            
+            desaList.forEach(desa => {
+                const option = document.createElement('option');
+                option.value = desa;
+                option.textContent = desa;
+                filterDesa.appendChild(option);
+            });
+            
+            // Filter di tab Summary
+            const summaryPoktan = document.getElementById('summaryPoktan');
+            const summaryDesa = document.getElementById('summaryDesa');
+            
+            summaryPoktan.innerHTML = '<option value="">Semua Poktan</option>';
+            summaryDesa.innerHTML = '<option value="">Semua Desa</option>';
+            
+            poktanList.forEach(poktan => {
+                const option = document.createElement('option');
+                option.value = poktan;
+                option.textContent = poktan;
+                summaryPoktan.appendChild(option);
+            });
+            
+            desaList.forEach(desa => {
+                const option = document.createElement('option');
+                option.value = desa;
+                option.textContent = desa;
+                summaryDesa.appendChild(option);
+            });
+        }
+
+        // Update summary
+        function updateSummary() {
+            // Filter data berdasarkan kriteria
+            const filterPoktan = document.getElementById('summaryPoktan').value;
+            const filterDesa = document.getElementById('summaryDesa').value;
+            
+            const filteredData = usulanData.filter(usulan => {
+                const matchesPoktan = !filterPoktan || usulan.petani.poktan === filterPoktan;
+                const matchesDesa = !filterDesa || usulan.petani.desa === filterDesa;
+                return matchesPoktan && matchesDesa;
+            });
+            
+            // Hitung totals
+            document.getElementById('totalPetani').textContent = [...new Set(filteredData.map(u => u.petani.id))].length;
+            
+            let totalUrea = 0, totalNPK = 0, totalOrganik = 0;
+            let mt1Urea = 0, mt1NPK = 0, mt1Organik = 0;
+            let mt2Urea = 0, mt2NPK = 0, mt2Organik = 0;
+            let mt3Urea = 0, mt3NPK = 0, mt3Organik = 0;
+            
+            filteredData.forEach(usulan => {
+                totalUrea += (parseInt(usulan.mt1.urea) || 0) + (parseInt(usulan.mt2.urea) || 0) + (parseInt(usulan.mt3.urea) || 0);
+                totalNPK += (parseInt(usulan.mt1.npk) || 0) + (parseInt(usulan.mt2.npk) || 0) + (parseInt(usulan.mt3.npk) || 0);
+                totalOrganik += (parseInt(usulan.mt1.organik) || 0) + (parseInt(usulan.mt2.organik) || 0) + (parseInt(usulan.mt3.organik) || 0);
+                
+                mt1Urea += (parseInt(usulan.mt1.urea) || 0);
+                mt1NPK += (parseInt(usulan.mt1.npk) || 0);
+                mt1Organik += (parseInt(usulan.mt1.organik) || 0);
+                
+                mt2Urea += (parseInt(usulan.mt2.urea) || 0);
+                mt2NPK += (parseInt(usulan.mt2.npk) || 0);
+                mt2Organik += (parseInt(usulan.mt2.organik) || 0);
+                
+                mt3Urea += (parseInt(usulan.mt3.urea) || 0);
+                mt3NPK += (parseInt(usulan.mt3.npk) || 0);
+                mt3Organik += (parseInt(usulan.mt3.organik) || 0);
+            });
+            
+            document.getElementById('totalUrea').textContent = totalUrea + ' kg';
+            document.getElementById('totalNPK').textContent = totalNPK + ' kg';
+            document.getElementById('totalOrganik').textContent = totalOrganik + ' kg';
+            
+            // Update tabel ringkasan
+            const summaryBody = document.getElementById('summaryTableBody');
+            const mt1Total = mt1Urea + mt1NPK + mt1Organik;
+            const mt2Total = mt2Urea + mt2NPK + mt2Organik;
+            const mt3Total = mt3Urea + mt3NPK + mt3Organik;
+            const grandTotal = mt1Total + mt2Total + mt3Total;
+            
+            summaryBody.innerHTML = `
+                <tr>
+                    <td>MT1</td>
+                    <td>${mt1Urea}</td>
+                    <td>${mt1NPK}</td>
+                    <td>${mt1Organik}</td>
+                    <td>${mt1Total}</td>
+                </tr>
+                <tr>
+                    <td>MT2</td>
+                    <td>${mt2Urea}</td>
+                    <td>${mt2NPK}</td>
+                    <td>${mt2Organik}</td>
+                    <td>${mt2Total}</td>
+                </tr>
+                <tr>
+                    <td>MT3</td>
+                    <td>${mt3Urea}</td>
+                    <td>${mt3NPK}</td>
+                    <td>${mt3Organik}</td>
+                    <td>${mt3Total}</td>
+                </tr>
+                <tr style="font-weight: bold; background-color: #f0f0f0;">
+                    <td>Total</td>
+                    <td>${totalUrea}</td>
+                    <td>${totalNPK}</td>
+                    <td>${totalOrganik}</td>
+                    <td>${grandTotal}</td>
+                </tr>
+            `;
+        }
+
+        // ===============================
+        // EVENT LISTENERS TAMBAHAN
+        // ===============================
+        
+        // Filter events
+        document.getElementById('filterPoktan').addEventListener('change', refreshUsulanTable);
+        document.getElementById('filterDesa').addEventListener('change', refreshUsulanTable);
+        document.getElementById('filterStatus').addEventListener('change', refreshUsulanTable);
+        document.getElementById('summaryPoktan').addEventListener('change', updateSummary);
+        document.getElementById('summaryDesa').addEventListener('change', updateSummary);
+        
+        // Refresh data
+        document.getElementById('refreshData').addEventListener('click', refreshAdminData);
+        
+        // Tab functionality
+        document.querySelectorAll('.tab').forEach(tab => {
+            tab.addEventListener('click', function() {
+                if (!this.classList.contains('active')) {
+                    // Remove active class from all tabs and contents
+                    const parent = this.closest('.tabs');
+                    parent.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+                    parent.parentElement.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+                    
+                    // Add active class to clicked tab and corresponding content
+                    this.classList.add('active');
+                    const tabId = this.getAttribute('data-tab');
+                    parent.parentElement.querySelector(`#${tabId}-tab`).classList.add('active');
+                }
+            });
+        });
+
+        // Set tanggal hari ini
+        const now = new Date();
+        const options = { day: '2-digit', month: '2-digit', year: 'numeric' };
+        document.getElementById('currentDate').textContent = now.toLocaleDateString('id-ID', options);
+
+        // Ekspor data (placeholder)
+        document.getElementById('exportExcel').addEventListener('click', function() {
+            alert('Fitur ekspor ke Excel akan mengunduh file dengan semua data usulan.');
+        });
+
+        document.getElementById('exportPDF').addEventListener('click', function() {
+            alert('Fitur ekspor ke PDF akan menghasilkan laporan dalam format PDF.');
+        });
+
+        document.getElementById('exportPrint').addEventListener('click', function() {
+            window.print();
+        });
+    </script>
+</body>
+</html>
